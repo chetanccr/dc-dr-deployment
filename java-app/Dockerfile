@@ -1,4 +1,4 @@
-FROM openjdk:11-jdk-slim
+FROM eclipse-temurin:11-jdk
 WORKDIR /app
 COPY Main.java .
 RUN javac Main.java
