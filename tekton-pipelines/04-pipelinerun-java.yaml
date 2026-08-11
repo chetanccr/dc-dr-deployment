@@ -11,6 +11,6 @@ spec:
         claimName: app-shared-workspace
   params:
     - name: git-url
-      value: "https://github.com/aapka-username/aapki-java-repo.git" # <-- YAHAN APNA ACTUAL GIT URL DAALEIN
+      value: "https://github.com/chetanccr/dc-dr-deployment.git"
     - name: image-url
-      value: "192.168.67.2:30002/library/java-app:v1.0" # v1.0 tag (Automatic versioning logic hum aage ArgoCD mein use karenge)
+      value: "192.168.67.2:30002/library/java-app:v1.0"

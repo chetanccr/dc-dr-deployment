@@ -32,6 +32,8 @@ spec:
       params:
         - name: IMAGE
           value: $(params.image-url)
+        - name: CONTEXT_DIR
+          value: "java-app" # <-- JAVA FOLDER
 ---
 # 2. PYTHON PIPELINE
 apiVersion: tekton.dev/v1beta1
@@ -67,6 +69,8 @@ spec:
       params:
         - name: IMAGE
           value: $(params.image-url)
+        - name: CONTEXT_DIR
+          value: "python-app" # <-- PYTHON FOLDER
 ---
 # 3. ANGULAR PIPELINE
 apiVersion: tekton.dev/v1beta1
@@ -102,3 +106,5 @@ spec:
       params:
         - name: IMAGE
           value: $(params.image-url)
+        - name: CONTEXT_DIR
+          value: "angular-app" # <-- ANGULAR FOLDER

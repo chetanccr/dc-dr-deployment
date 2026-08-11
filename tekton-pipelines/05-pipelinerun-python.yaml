@@ -1,0 +1,16 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  generateName: python-pipeline-run-
+spec:
+  pipelineRef:
+    name: python-pipeline
+  workspaces:
+    - name: shared-workspace
+      persistentVolumeClaim:
+        claimName: app-shared-workspace
+  params:
+    - name: git-url
+      value: "https://github.com/chetanccr/dc-dr-deployment.git"
+    - name: image-url
+      value: "192.168.67.2:30002/library/python-app:v1.0"
