@@ -1,0 +1,16 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  generateName: java-pipeline-run-
+spec:
+  pipelineRef:
+    name: java-pipeline
+  workspaces:
+    - name: shared-workspace
+      persistentVolumeClaim:
+        claimName: app-shared-workspace
+  params:
+    - name: git-url
+      value: "https://github.com/aapka-username/aapki-java-repo.git" # <-- YAHAN APNA ACTUAL GIT URL DAALEIN
+    - name: image-url
+      value: "192.168.67.2:30002/library/java-app:v1.0" # v1.0 tag (Automatic versioning logic hum aage ArgoCD mein use karenge)

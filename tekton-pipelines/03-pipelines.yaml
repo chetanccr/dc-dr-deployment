@@ -1,0 +1,104 @@
+# 1. JAVA PIPELINE
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: java-pipeline
+spec:
+  workspaces:
+    - name: shared-workspace
+  params:
+    - name: git-url
+      type: string
+    - name: image-url
+      type: string
+  tasks:
+    - name: fetch-repo
+      taskRef:
+        name: git-clone
+      workspaces:
+        - name: output
+          workspace: shared-workspace
+      params:
+        - name: url
+          value: $(params.git-url)
+    - name: build-image
+      taskRef:
+        name: build-and-push
+      runAfter:
+        - fetch-repo
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+      params:
+        - name: IMAGE
+          value: $(params.image-url)
+---
+# 2. PYTHON PIPELINE
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: python-pipeline
+spec:
+  workspaces:
+    - name: shared-workspace
+  params:
+    - name: git-url
+      type: string
+    - name: image-url
+      type: string
+  tasks:
+    - name: fetch-repo
+      taskRef:
+        name: git-clone
+      workspaces:
+        - name: output
+          workspace: shared-workspace
+      params:
+        - name: url
+          value: $(params.git-url)
+    - name: build-image
+      taskRef:
+        name: build-and-push
+      runAfter:
+        - fetch-repo
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+      params:
+        - name: IMAGE
+          value: $(params.image-url)
+---
+# 3. ANGULAR PIPELINE
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: angular-pipeline
+spec:
+  workspaces:
+    - name: shared-workspace
+  params:
+    - name: git-url
+      type: string
+    - name: image-url
+      type: string
+  tasks:
+    - name: fetch-repo
+      taskRef:
+        name: git-clone
+      workspaces:
+        - name: output
+          workspace: shared-workspace
+      params:
+        - name: url
+          value: $(params.git-url)
+    - name: build-image
+      taskRef:
+        name: build-and-push
+      runAfter:
+        - fetch-repo
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+      params:
+        - name: IMAGE
+          value: $(params.image-url)
