@@ -1,0 +1,4 @@
+image:
+  repository: 192.168.67.2:30002/library/java-app
+  tag: v1.0
+port: 8080
