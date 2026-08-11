@@ -1,4 +1,4 @@
 image:
-  repository: 192.168.67.2:30002/library/angular-app
+  repository: 192.168.76.3:30002/library/angular-app
   tag: v1.0
 port: 80

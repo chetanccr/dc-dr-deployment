@@ -1,4 +1,4 @@
 image:
-  repository: 192.168.67.2:30002/library/python-app
+  repository: 192.168.76.3:30002/library/python-app
   tag: v1.0
 port: 5000
